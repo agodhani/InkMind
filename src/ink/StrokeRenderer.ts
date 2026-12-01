@@ -191,60 +191,6 @@ export function renderStrokes(
   }
 }
 
-// Calculate stroke bounds
-export function getStrokeBounds(
-  stroke: Stroke
-): { left: number; top: number; right: number; bottom: number } | null {
-  const inputs = stroke.inputs.inputs;
-  if (inputs.length === 0) return null;
-
-  let left = inputs[0].x;
-  let top = inputs[0].y;
-  let right = inputs[0].x;
-  let bottom = inputs[0].y;
-
-  for (const input of inputs) {
-    left = Math.min(left, input.x);
-    top = Math.min(top, input.y);
-    right = Math.max(right, input.x);
-    bottom = Math.max(bottom, input.y);
-  }
-
-  const halfSize = stroke.brush.size / 2;
-  return {
-    left: left - halfSize,
-    top: top - halfSize,
-    right: right + halfSize,
-    bottom: bottom + halfSize,
-  };
-}
-
-// Calculate combined bounds for multiple strokes
-export function getStrokesBounds(
-  strokes: Stroke[]
-): { left: number; top: number; right: number; bottom: number } | null {
-  if (strokes.length === 0) return null;
-
-  let left = Infinity;
-  let top = Infinity;
-  let right = -Infinity;
-  let bottom = -Infinity;
-
-  for (const stroke of strokes) {
-    const bounds = getStrokeBounds(stroke);
-    if (bounds) {
-      left = Math.min(left, bounds.left);
-      top = Math.min(top, bounds.top);
-      right = Math.max(right, bounds.right);
-      bottom = Math.max(bottom, bounds.bottom);
-    }
-  }
-
-  if (!isFinite(left)) return null;
-
-  return { left, top, right, bottom };
-}
-
 // Check if a point is near a stroke
 export function isPointNearStroke(
   point: Offset,

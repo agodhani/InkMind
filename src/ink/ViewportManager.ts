@@ -1,7 +1,6 @@
 // Viewport management for pan/zoom
 
-import type { Offset, Matrix } from '../types';
-import { createTranslationMatrix, createScaleMatrix, multiplyMatrices } from '../types';
+import type { Offset } from '../types';
 
 export interface Viewport {
   // Current pan offset (in screen pixels)
@@ -17,8 +16,8 @@ export const DEFAULT_VIEWPORT: Viewport = {
   zoom: 1.0,
 };
 
-export const MIN_ZOOM = 0.1;
-export const MAX_ZOOM = 10.0;
+const MIN_ZOOM = 0.1;
+const MAX_ZOOM = 10.0;
 export const ZOOM_SENSITIVITY = 0.001;
 
 // Convert screen coordinates to canvas coordinates
@@ -35,13 +34,6 @@ export function canvasToScreen(viewport: Viewport, canvasPoint: Offset): Offset 
     x: canvasPoint.x * viewport.zoom + viewport.panX,
     y: canvasPoint.y * viewport.zoom + viewport.panY,
   };
-}
-
-// Get the transformation matrix for rendering
-export function getViewportMatrix(viewport: Viewport): Matrix {
-  const translate = createTranslationMatrix(viewport.panX, viewport.panY);
-  const scale = createScaleMatrix(viewport.zoom, viewport.zoom);
-  return multiplyMatrices(translate, scale);
 }
 
 // Apply viewport transform to canvas context
@@ -88,25 +80,6 @@ export function zoomViewport(
   };
 }
 
-// Set zoom level around a point
-export function setZoomLevel(
-  viewport: Viewport,
-  newZoom: number,
-  centerX: number,
-  centerY: number
-): Viewport {
-  const clampedZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
-  const zoomRatio = clampedZoom / viewport.zoom;
-  const newPanX = centerX - (centerX - viewport.panX) * zoomRatio;
-  const newPanY = centerY - (centerY - viewport.panY) * zoomRatio;
-
-  return {
-    panX: newPanX,
-    panY: newPanY,
-    zoom: clampedZoom,
-  };
-}
-
 // Fit content bounds to viewport
 export function fitToContent(
   viewport: Viewport,
@@ -139,22 +112,5 @@ export function fitToContent(
     panX: newPanX,
     panY: newPanY,
     zoom: newZoom,
-  };
-}
-
-// Get visible bounds in canvas coordinates
-export function getVisibleBounds(
-  viewport: Viewport,
-  canvasWidth: number,
-  canvasHeight: number
-): { left: number; top: number; right: number; bottom: number } {
-  const topLeft = screenToCanvas(viewport, { x: 0, y: 0 });
-  const bottomRight = screenToCanvas(viewport, { x: canvasWidth, y: canvasHeight });
-
-  return {
-    left: topLeft.x,
-    top: topLeft.y,
-    right: bottomRight.x,
-    bottom: bottomRight.y,
   };
 }

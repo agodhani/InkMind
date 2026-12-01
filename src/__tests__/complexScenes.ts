@@ -17,7 +17,7 @@ const STEP = 6000;
 let t = 0;
 const next = () => (t += STEP);
 let pen: Pen;
-export const resetScenes = () => {
+const resetScenes = () => {
   t = 0;
   const rng = new Rng('complex-scenes');
   pen = { rng, w: new InkWriter(rng.fork('ink'), 'w', { ...DEFAULT_INK_STYLE }) };
@@ -30,7 +30,7 @@ export function word(text: string, cx: number, cy: number, size = 14): InkStroke
   const w = measureText(text, size, size * 0.1);
   return writeText(pen, text, cx - w / 2, cy + size / 2, { size, shake: 0.4 });
 }
-export const wordWidth = (text: string, size = 14) => measureText(text, size, size * 0.1);
+const wordWidth = (text: string, size = 14) => measureText(text, size, size * 0.1);
 
 /** Arrow whose shaft follows `path` (≥ 3 points), ending in a V head at the last point. */
 export function curvedArrow(path: { x: number; y: number }[], time = next(), head = 12): InkStroke {
@@ -59,7 +59,7 @@ export function arcPath(cx: number, cy: number, r: number, a0: number, a1: numbe
   });
 }
 
-export const diamond = (cx: number, cy: number, w: number, h: number, time = next()) =>
+const diamond = (cx: number, cy: number, w: number, h: number, time = next()) =>
   polygon([{ x: cx, y: cy - h / 2 }, { x: cx + w / 2, y: cy }, { x: cx, y: cy + h / 2 }, { x: cx - w / 2, y: cy }], time);
 
 export interface Scene {

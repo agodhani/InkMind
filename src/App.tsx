@@ -254,7 +254,7 @@ export default function App() {
     applyHistory(page, entry);
   }, [page, applyHistory]);
 
-  useUndoRedoKeyboard(undo, redo, true);
+  useUndoRedoKeyboard(undo, redo);
 
   const recordCorrection = useCallback(
     (block: DigitalBlock, modelText: string, userText: string) => {

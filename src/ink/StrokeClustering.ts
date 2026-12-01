@@ -7,7 +7,6 @@ export interface StrokeCluster {
   strokes: Stroke[];
   bounds: BoundingBox;
   startTime: number;
-  endTime: number;
 }
 
 export interface ClusteringOptions {
@@ -150,7 +149,6 @@ function createClusterFromStrokes(strokes: Stroke[]): StrokeCluster {
   let right = -Infinity;
   let bottom = -Infinity;
   let startTime = Infinity;
-  let endTime = -Infinity;
 
   for (const stroke of strokes) {
     const bounds = getStrokeBoundingBox(stroke);
@@ -162,59 +160,11 @@ function createClusterFromStrokes(strokes: Stroke[]): StrokeCluster {
     }
 
     startTime = Math.min(startTime, getStrokeStartTime(stroke));
-    endTime = Math.max(endTime, getStrokeEndTime(stroke));
   }
 
   return {
     strokes,
     bounds: { left, top, right, bottom },
     startTime,
-    endTime,
-  };
-}
-
-/**
- * Get the most recent cluster of strokes.
- * Useful for determining what strokes to process for recognition.
- */
-export function getMostRecentCluster(
-  strokes: Stroke[],
-  options: ClusteringOptions = {}
-): StrokeCluster | null {
-  const clusters = clusterStrokes(strokes, options);
-  if (clusters.length === 0) return null;
-
-  // Return the cluster with the most recent end time
-  return clusters.reduce((latest, cluster) =>
-    cluster.endTime > latest.endTime ? cluster : latest
-  );
-}
-
-/**
- * Find clusters that contain a specific number of strokes.
- */
-export function findClustersWithStrokeCount(
-  strokes: Stroke[],
-  count: number,
-  options: ClusteringOptions = {}
-): StrokeCluster[] {
-  const clusters = clusterStrokes(strokes, options);
-  return clusters.filter((c) => c.strokes.length === count);
-}
-
-/**
- * Get cluster bounds dimensions.
- */
-export function getClusterDimensions(cluster: StrokeCluster): {
-  width: number;
-  height: number;
-  aspectRatio: number;
-} {
-  const width = cluster.bounds.right - cluster.bounds.left;
-  const height = cluster.bounds.bottom - cluster.bounds.top;
-  return {
-    width,
-    height,
-    aspectRatio: height > 0 ? width / height : 0,
   };
 }

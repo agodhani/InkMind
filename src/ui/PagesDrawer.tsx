@@ -129,7 +129,7 @@ function PageCard({ page, active, renaming, onOpen, onRename, onStartRename, onC
   );
 }
 
-export function PageThumbnail({ page }: { page: Page }) {
+function PageThumbnail({ page }: { page: Page }) {
   const src = useMemo(() => {
     if (!page.strokes.length) return null;
     const bounds = strokesBounds(page.strokes);

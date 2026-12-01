@@ -9,7 +9,7 @@ export interface KbDecisions {
 }
 export const emptyDecisions = (): KbDecisions => ({ renames: [], merges: [], deletes: [], rejected: [] });
 export const conceptMatches = (c: Concept, key: string): boolean => [c.label, ...c.aliases].some(s => termKey(s) === termKey(key));
-export function union<T>(items: T[]): T[] {
+function union<T>(items: T[]): T[] {
   return [...new Map(items.map(item => [JSON.stringify(item), item])).values()];
 }
 export function applyDecisions(graph: KbGraph, decisions: KbDecisions): KbGraph {

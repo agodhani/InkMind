@@ -32,7 +32,7 @@ export interface StrokeInput {
   tiltY?: number; // Stylus tilt Y
 }
 
-export interface StrokeInputBatch {
+interface StrokeInputBatch {
   tool: InkToolType;
   inputs: StrokeInput[];
 }
@@ -52,39 +52,10 @@ export function colorToRGBA(color: number): { r: number; g: number; b: number; a
   };
 }
 
-export function rgbaToColor(r: number, g: number, b: number, a: number = 1): number {
-  const alpha = Math.round(a * 255);
-  return ((alpha << 24) | (r << 16) | (g << 8) | b) >>> 0;
-}
-
 export function colorToCSSRGBA(color: number): string {
   const { r, g, b, a } = colorToRGBA(color);
   return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
-
-export function colorToHex(color: number): string {
-  const { r, g, b } = colorToRGBA(color);
-  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-}
-
-// Default brushes
-export const DEFAULT_PEN_BRUSH: Brush = {
-  stockBrush: StockBrush.BALLPOINT,
-  color: 0xff000000, // Black
-  size: 3,
-};
-
-export const DEFAULT_HIGHLIGHTER_BRUSH: Brush = {
-  stockBrush: StockBrush.HIGHLIGHTER,
-  color: 0x80ffff00, // Semi-transparent yellow
-  size: 20,
-};
-
-export const DEFAULT_PENCIL_BRUSH: Brush = {
-  stockBrush: StockBrush.PENCIL,
-  color: 0xff444444, // Dark gray
-  size: 2,
-};
 
 // Stroke utilities
 export function getStrokeBoundingBox(stroke: Stroke): {
@@ -116,12 +87,6 @@ export function getStrokeBoundingBox(stroke: Stroke): {
     right: right + halfSize,
     bottom: bottom + halfSize,
   };
-}
-
-export function getStrokeDuration(stroke: Stroke): number {
-  const inputs = stroke.inputs.inputs;
-  if (inputs.length < 2) return 0;
-  return inputs[inputs.length - 1].timeMillis - inputs[0].timeMillis;
 }
 
 export function getStrokeStartTime(stroke: Stroke): number {

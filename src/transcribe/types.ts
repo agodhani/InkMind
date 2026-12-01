@@ -1,5 +1,5 @@
 import type { BoundingBox } from '../types';
-import type { BlockKind, DigitalBlock, FigureInfo, InkStroke } from '../model/page';
+import type { BlockKind, FigureInfo, InkStroke } from '../model/page';
 import type { FigureHint } from '../ink/shapeHints';
 
 /** A line-ish cluster of strokes, sent as text metadata alongside the image. */
@@ -15,7 +15,7 @@ export interface StrokeGroupMeta {
   figure?: FigureHint;
 }
 
-export interface HandwritingExample {
+interface HandwritingExample {
   /** PNG data URL of an ink crop. */
   imageDataUrl: string;
   /** Verified transcription of that crop. */
@@ -72,5 +72,3 @@ export interface Transcriber {
   readonly maxImageEdge?: number;
   transcribe(request: TranscribeRequest, signal?: AbortSignal): Promise<TranscribeResult>;
 }
-
-export type { DigitalBlock };

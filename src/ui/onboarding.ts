@@ -1,4 +1,4 @@
-export const ONBOARDING_KEY = 'inkmind.onboarding.v1';
+const ONBOARDING_KEY = 'inkmind.onboarding.v1';
 
 export function shouldShowOnboarding(storage: Pick<Storage, 'getItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): boolean {
   try {

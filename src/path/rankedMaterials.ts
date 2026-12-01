@@ -6,10 +6,10 @@ import { duration, rankProjects, rankResources } from './rank';
 import type { Recommendation, ProjectRecommendation, ResourcePreferences } from './rank';
 import type { Resource, ResourceCatalog } from './resources';
 
-export interface RankedMaterialLink extends PathMaterialLink {
+interface RankedMaterialLink extends PathMaterialLink {
   reason: string; format: Resource['format']; minutes: number; free: boolean;
 }
-export interface RankedMaterials {
+interface RankedMaterials {
   resources: readonly RankedMaterialLink[];
   project?: RankedMaterialLink;
 }

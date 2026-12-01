@@ -15,7 +15,7 @@ import type { FigureEdge, FigureInfo, FigureKind, FigureNode } from '../model/pa
  * the letter "o".
  */
 
-export type StrokeShapeKind =
+type StrokeShapeKind =
   | 'dot'
   | 'line'
   | 'polyline'
@@ -60,7 +60,7 @@ export interface StrokeShape {
 }
 
 /** A closed shape, from one stroke or several connected line strokes. */
-export interface ClosedShape {
+interface ClosedShape {
   kind: 'circle' | 'ellipse' | 'rectangle' | 'square' | 'triangle' | 'diamond' | 'polygon' | 'blob';
   strokeIds: string[];
   bbox: BoundingBox;
@@ -68,7 +68,7 @@ export interface ClosedShape {
   groupIndex: number;
 }
 
-export interface Arrow {
+interface Arrow {
   strokeIds: string[];
   tail: Offset;
   head: Offset;
@@ -87,7 +87,7 @@ export interface Arrow {
   selfLoop?: boolean;
 }
 
-export interface Axes {
+interface Axes {
   strokeIds: string[];
   origin: Offset;
   xEnd: Offset;
@@ -165,7 +165,7 @@ export interface GroupAnalysis {
   hint: string;
 }
 
-export type FigureNodeShape = ClosedShape['kind'] | 'text' | 'lifeline';
+type FigureNodeShape = ClosedShape['kind'] | 'text' | 'lifeline';
 
 /** A node of a figure: a drawn shape (box, circle, diamond…), a lifeline, or a bare piece of text an arrow points at. */
 export interface FigureNodeHint {
@@ -187,7 +187,7 @@ export interface FigureNodeHint {
   decision?: boolean;
 }
 
-export interface FigureRelationHint {
+interface FigureRelationHint {
   from: string;
   to: string;
   kind: 'arrow' | 'line' | 'self-loop';
@@ -234,9 +234,9 @@ export interface InkAnalysis {
 }
 
 /** Closed loops smaller than this (bbox diagonal, page px) are glyphs (o, 0, D), not drawn shapes. */
-export const MIN_SHAPE_SIZE = 36;
+const MIN_SHAPE_SIZE = 36;
 /** Lines shorter than this never count as axes, dividers or cube edges. */
-export const MIN_LINE_SIZE = 40;
+const MIN_LINE_SIZE = 40;
 
 // ---------------------------------------------------------------- geometry helpers
 
@@ -248,7 +248,7 @@ const diagOf = (b: BoundingBox) => Math.hypot(width(b), height(b));
 const center = (b: BoundingBox): Offset => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
 const segLen = (s: Segment) => dist(s.a, s.b);
 
-export function bboxOf(points: Offset[]): BoundingBox {
+function bboxOf(points: Offset[]): BoundingBox {
   let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
   for (const p of points) {
     left = Math.min(left, p.x);
@@ -298,7 +298,7 @@ function pathLength(points: Offset[]): number {
 }
 
 /** Re-sample a polyline at a fixed arc-length step (keeps the last point). */
-export function resample(points: Offset[], step: number): Offset[] {
+function resample(points: Offset[], step: number): Offset[] {
   if (points.length < 2) return [...points];
   const out: Offset[] = [points[0]];
   let carry = 0;
@@ -339,7 +339,7 @@ function perpDistance(p: Offset, a: Offset, b: Offset): number {
 }
 
 /** Ramer–Douglas–Peucker simplification. */
-export function simplify(points: Offset[], epsilon: number): Offset[] {
+function simplify(points: Offset[], epsilon: number): Offset[] {
   if (points.length < 3) return [...points];
   const keep = new Array<boolean>(points.length).fill(false);
   keep[0] = keep[points.length - 1] = true;
@@ -381,7 +381,7 @@ function turnAngle(prev: Offset, v: Offset, next: Offset): number {
 }
 
 /** Orientation of a segment in degrees, 0 = horizontal, 90 = vertical, range [0, 180). */
-export function orientation(s: Segment): number {
+function orientation(s: Segment): number {
   const a = (Math.atan2(s.b.y - s.a.y, s.b.x - s.a.x) * 180) / Math.PI;
   return ((a % 180) + 180) % 180;
 }
@@ -895,7 +895,7 @@ export function analyseGroup(group: GroupLike, strokes: InkStroke[]): GroupAnaly
 
 const px = (n: number) => `${Math.round(n)} px`;
 
-export function describeShape(c: ClosedShape): string {
+function describeShape(c: ClosedShape): string {
   const w = width(c.bbox), h = height(c.bbox);
   switch (c.kind) {
     case 'circle':
@@ -971,7 +971,7 @@ class UnionFind {
 }
 
 const FIGURE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-export const figureName = (id: number) => `Figure ${FIGURE_LETTERS[id % 26]}${id >= 26 ? Math.floor(id / 26) : ''}`;
+const figureName = (id: number) => `Figure ${FIGURE_LETTERS[id % 26]}${id >= 26 ? Math.floor(id / 26) : ''}`;
 
 /** Node ids in reading order: top-to-bottom rows, left-to-right inside a row. */
 function readingOrder<T>(items: T[], box: (t: T) => BoundingBox, rowTol: number): T[] {
@@ -1866,13 +1866,8 @@ export function analyseInk(strokes: InkStroke[], groups: GroupLike[]): InkAnalys
   return { groups: analyses, figures, hints };
 }
 
-/** Group indices the geometry says are drawings: the model must not transcribe them as text. */
-export function graphicGroupIndices(analysis: InkAnalysis): Set<number> {
-  return new Set(analysis.groups.filter((g) => g.graphic).map((g) => g.index));
-}
-
 /** Display name of a geometry node: the text written in/at it, else its shape and group. */
-export function nodeName(fig: FigureHint, node: FigureNodeHint, labelFor: (groupIndex: number) => string | undefined): string {
+function nodeName(fig: FigureHint, node: FigureNodeHint, labelFor: (groupIndex: number) => string | undefined): string {
   const fromLabel = node.labelGroup !== undefined ? labelFor(node.labelGroup) : undefined;
   if (fromLabel) return fromLabel;
   const inside = Object.entries(fig.labelInside).find(([, host]) => host === node.groupIndex)?.[0];
@@ -1932,9 +1927,4 @@ export function figureFromGeometry(fig: FigureHint, labelFor: (groupIndex: numbe
   } else if (fig.order.length >= 2) out.sequence = fig.order.map((id) => names.get(id)!).filter((s, i, arr) => arr.indexOf(s) === i);
   if (fig.cells) out.cells = fig.cells.map((row) => row.map((g) => (g >= 0 ? labelFor(g) ?? '' : '')));
   return out;
-}
-
-/** Convert geometry edges into named figure edges using label text per group. */
-export function namedEdges(fig: FigureHint, labelFor: (groupIndex: number) => string | undefined): FigureEdge[] {
-  return figureFromGeometry(fig, labelFor).edges;
 }
