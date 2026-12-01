@@ -133,11 +133,3 @@ export function hexToArgb(hex: string): number {
   const b = parseInt(hex.slice(5, 7), 16);
   return ((0xff << 24) | (r << 16) | (g << 8) | b) >>> 0;
 }
-
-// Convert ARGB number to hex color string
-export function argbToHex(argb: number): string {
-  const r = (argb >> 16) & 0xff;
-  const g = (argb >> 8) & 0xff;
-  const b = argb & 0xff;
-  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-}

@@ -152,7 +152,7 @@ export function extractJson(text: string): unknown {
 }
 
 /** Parse every complete top-level `{...}` object in `text` (string-aware brace matching). */
-export function salvageObjects(text: string): Record<string, unknown>[] {
+function salvageObjects(text: string): Record<string, unknown>[] {
   const out: Record<string, unknown>[] = [];
   let depth = 0, start = -1, inStr = false, esc = false;
   for (let i = 0; i < text.length; i++) {

@@ -1,8 +1,7 @@
 import { OpenAICompatTranscriber } from './openaiCompat';
 import { OPENROUTER_URL } from './chat';
 
-export { normaliseBlocks } from './openaiCompat';
-export const DEFAULT_VISION_MODEL = 'google/gemini-2.5-flash';
+const DEFAULT_VISION_MODEL = 'google/gemini-2.5-flash';
 
 export interface OpenRouterOptions {
   apiKey: string;

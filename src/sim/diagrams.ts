@@ -23,9 +23,9 @@ import {
 
 const DEG = Math.PI / 180;
 
-export type NodeShape = 'box' | 'diamond' | 'rounded' | 'circle';
+type NodeShape = 'box' | 'diamond' | 'rounded' | 'circle';
 
-export interface FlowNode {
+interface FlowNode {
   id: string;
   label?: string;
   shape?: NodeShape;
@@ -34,7 +34,7 @@ export interface FlowNode {
   row: number;
 }
 
-export interface FlowEdge {
+interface FlowEdge {
   from: string;
   to: string;
   label?: string;

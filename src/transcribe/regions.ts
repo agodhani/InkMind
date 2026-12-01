@@ -8,7 +8,7 @@ import { cellGrid, figureCaption, isGroupRef, resolveNodeRefs, sequenceEdgeIndic
 import type { RawBlock, StrokeGroupMeta } from './types';
 import { matchPairs } from '../model/matching';
 
-export const REGION_PAD = 40;
+const REGION_PAD = 40;
 
 function isPlotLabel(fig: FigureHint, box: BoundingBox): boolean {
   return fig.plotLabelBounds?.some((bbox) => fullyContains({ bbox, shape: 'rectangle' }, { bbox: box, shape: 'text' }) && box.bottom - box.top <= 0.15 * (fig.plotLabelBounds![0].bottom - fig.plotLabelBounds![0].top)) ?? false;
@@ -905,7 +905,7 @@ function stripText(haystack: string, needle: string): string {
   return (haystack.slice(0, m.index) + m[1] + haystack.slice(m.index + m[0].length)).replace(/\s{2,}/g, ' ').trim();
 }
 
-export function overlapRatio(a: BoundingBox, b: BoundingBox): number {
+function overlapRatio(a: BoundingBox, b: BoundingBox): number {
   const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
   const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
   if (w <= 0 || h <= 0) return 0;

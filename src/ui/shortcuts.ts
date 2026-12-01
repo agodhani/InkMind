@@ -26,9 +26,7 @@ export const SHORTCUTS = {
   escape: { key: 'Escape' },
 } as const satisfies Record<string, ShortcutDef>;
 
-export type ShortcutName = keyof typeof SHORTCUTS;
-
-export function isMacPlatform(ua = typeof navigator === 'undefined' ? '' : navigator.userAgent): boolean {
+function isMacPlatform(ua = typeof navigator === 'undefined' ? '' : navigator.userAgent): boolean {
   return /Mac|iPhone|iPad|iPod/.test(ua);
 }
 

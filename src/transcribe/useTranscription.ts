@@ -10,7 +10,7 @@ import { MODEL_RENDER, renderStrokesToPng } from './render';
  */
 export type TranscriptionScope = 'region' | 'page';
 
-export const IDLE_DEBOUNCE_MS = 1200;
+const IDLE_DEBOUNCE_MS = 1200;
 
 export interface TranscriptionStatus {
   state: 'idle' | 'waiting' | 'running' | 'error';

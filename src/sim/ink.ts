@@ -137,11 +137,11 @@ export function lerp(a: Offset, b: Offset, t: number): Offset {
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
 }
 
-export function dist(a: Offset, b: Offset): number {
+function dist(a: Offset, b: Offset): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
-export function pathLength(points: Offset[]): number {
+function pathLength(points: Offset[]): number {
   let l = 0;
   for (let i = 1; i < points.length; i++) l += dist(points[i - 1], points[i]);
   return l;

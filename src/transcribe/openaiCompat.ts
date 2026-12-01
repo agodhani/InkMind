@@ -67,11 +67,11 @@ export class OpenAICompatTranscriber implements Transcriber {
 }
 
 /** Words per line-group a page of notes realistically holds; above this the model is inventing text. */
-export const MAX_WORDS_PER_GROUP = 6;
+const MAX_WORDS_PER_GROUP = 6;
 /** Even cursive rarely writes a whole word in one stroke; more words than ~0.8 × strokes is invention. */
-export const MAX_WORDS_PER_STROKE = 0.8;
+const MAX_WORDS_PER_STROKE = 0.8;
 
-export function wordCount(blocks: RawBlock[]): number {
+function wordCount(blocks: RawBlock[]): number {
   return blocks.reduce((n, b) => n + (b.kind === 'diagram' ? 0 : b.text.trim().split(/\s+/).filter(Boolean).length), 0);
 }
 

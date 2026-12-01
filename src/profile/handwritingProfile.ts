@@ -39,7 +39,7 @@ export function glossaryFromCorrections(corrections: Correction[]): string[] {
     .map(([t]) => t);
 }
 
-export function tokenize(text: string): string[] {
+function tokenize(text: string): string[] {
   return text
     .replace(/[#*_`>\-[\]()$]/g, ' ')
     .split(/\s+/)
@@ -63,5 +63,3 @@ export function buildProfile(corrections: Correction[], settings: ProfileSetting
     .map((c) => ({ imageDataUrl: c.imageDataUrl, text: c.userText }));
   return { glossary, habits: settings.habits, examples };
 }
-
-export const EMPTY_PROFILE: HandwritingProfile = { glossary: [], habits: [], examples: [] };
