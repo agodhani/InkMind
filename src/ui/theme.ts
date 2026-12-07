@@ -3,9 +3,9 @@ import { useCallback, useEffect, useState } from 'react';
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
-export const THEME_KEY = 'inkmind.theme';
+const THEME_KEY = 'inkmind.theme';
 
-export function isThemePreference(v: unknown): v is ThemePreference {
+function isThemePreference(v: unknown): v is ThemePreference {
   return v === 'system' || v === 'light' || v === 'dark';
 }
 

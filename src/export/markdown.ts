@@ -85,7 +85,7 @@ export function figureLines(b: DigitalBlock): string[] {
   return lines;
 }
 
-export function footnoteKey(marker: string): string {
+function footnoteKey(marker: string): string {
   const map: Record<string, string> = { '*': 'star', '**': 'star2', '†': 'dagger', '‡': 'ddagger', '§': 'section' };
   if (map[marker]) return map[marker];
   const digits = marker.replace(/[^\p{N}\p{L}]/gu, '');

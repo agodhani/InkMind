@@ -1,9 +1,9 @@
 import type { Page } from '../model/page';
 import type { ConceptEdgeKind, KbGraph, Provenance } from './model';
 
-export interface ExpectedProvenance { pageId: string; blockId: string }
-export interface ExpectedConcept { label: string; aliases?: string[]; provenance: ExpectedProvenance[] }
-export interface ExpectedEdge { from: string; to: string; kind: ConceptEdgeKind; provenance: ExpectedProvenance[] }
+interface ExpectedProvenance { pageId: string; blockId: string }
+interface ExpectedConcept { label: string; aliases?: string[]; provenance: ExpectedProvenance[] }
+interface ExpectedEdge { from: string; to: string; kind: ConceptEdgeKind; provenance: ExpectedProvenance[] }
 export interface AnswerKey { concepts: ExpectedConcept[]; edges: ExpectedEdge[]; mustNotMerge?: [string, string][] }
 export interface KbCounts {
   notebooks: number; expectedConcepts: number; predictedConcepts: number; conceptHits: number; conceptCorrect: number;

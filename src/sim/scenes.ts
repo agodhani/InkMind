@@ -53,7 +53,7 @@ import {
 
 export type SceneKind = FigureType | 'mixed-notes' | 'notes-complex';
 
-export interface SceneLink {
+interface SceneLink {
   from: string;
   to: string;
 }

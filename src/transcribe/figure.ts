@@ -122,7 +122,7 @@ function dedupeText(xs: string[]): string[] {
  * or {"id": "label"}. `nesting` is a top-level parent→children map or [{parent, child}] list that
  * sets `parent` on the referenced nodes.
  */
-export function nodeList(value: unknown, nesting?: unknown): FigureNode[] {
+function nodeList(value: unknown, nesting?: unknown): FigureNode[] {
   const out: FigureNode[] = [];
   const find = (ref: string) => {
     const r = ref.toLowerCase();
@@ -465,7 +465,7 @@ export function edgeList(value: unknown, resolve: (ref: string) => string = (r) 
   return out;
 }
 
-export function normaliseEdgeKind(raw: unknown): FigureEdgeKind | undefined {
+function normaliseEdgeKind(raw: unknown): FigureEdgeKind | undefined {
   if (typeof raw !== 'string') return undefined;
   const s = raw.trim().toLowerCase();
   if (!s) return undefined;
@@ -476,7 +476,7 @@ export function normaliseEdgeKind(raw: unknown): FigureEdgeKind | undefined {
 }
 
 /** "a → b (label)", "a — b" for plain lines, "a ↺ (label)" for self-loops. */
-export function edgeText(e: FigureEdge): string {
+function edgeText(e: FigureEdge): string {
   const label = e.label ? ` (${e.label})` : '';
   if (e.kind === 'self-loop' || e.from === e.to) return `${e.from} ↺${label}`;
   return `${e.from} ${e.kind === 'line' ? '—' : '→'} ${e.to}${label}`;
@@ -501,7 +501,7 @@ export function nodeTree(nodes: FigureNode[]): { node: FigureNode; depth: number
   return out;
 }
 
-export function hasNesting(fig: FigureInfo): boolean {
+function hasNesting(fig: FigureInfo): boolean {
   return !!fig.nodes?.some((n) => n.parent !== undefined || n.parents?.length);
 }
 

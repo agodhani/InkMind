@@ -68,10 +68,10 @@ export function formatReferencePage(text: string, figures: FigureExpectation[], 
   return `${text.trim()}\n\n\`\`\`json figures\n{ ${head}"figures": [\n${body}\n] }\n\`\`\`\n`;
 }
 
-export const FIGURE_MIN_COVERAGE = 0.8;
-export const FIGURE_MAX_FOREIGN = 0.2;
+const FIGURE_MIN_COVERAGE = 0.8;
+const FIGURE_MAX_FOREIGN = 0.2;
 
-export interface FigureScore {
+interface FigureScore {
   id: string;
   type: string;
   /** Share of the figure's strokes inside the best diagram block. */
@@ -336,7 +336,7 @@ export function stepPositionsInSequence(steps: string[], sequence: string[]): (n
   return assignPositions(steps, (s, from) => sequence.findIndex((x, i) => i >= from && labelsMatch(x, s)), () => 1);
 }
 
-export interface SequencePositions {
+interface SequencePositions {
   positions: (number | null)[];
   /** True when the steps were looked up in the structured `figure.sequence` rather than the caption text. */
   structured: boolean;
@@ -346,7 +346,7 @@ export interface SequencePositions {
  * Where each expected step sits in what a block says: the structured `figure.sequence` when the model /
  * reconciler produced one that names at least one of the steps, otherwise the caption text.
  */
-export function stepPositionsFor(steps: string[], source: { text: string; figure?: { sequence?: string[] } }): SequencePositions {
+function stepPositionsFor(steps: string[], source: { text: string; figure?: { sequence?: string[] } }): SequencePositions {
   const seq = source.figure?.sequence;
   if (seq?.length) {
     const positions = stepPositionsInSequence(steps, seq);
@@ -367,7 +367,7 @@ export function containmentFromNodes(nodes: FigureNode[]): ContainmentExpectatio
   return out;
 }
 
-export interface SequenceScore extends SequencePositions {
+interface SequenceScore extends SequencePositions {
   /** Figure id. */
   id: string;
 }
